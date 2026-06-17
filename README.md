@@ -1,131 +1,269 @@
 # Project Review System
 
-A comprehensive web application for managing academic project reviews, viva examinations, and project coordination in educational institutions.
+## Overview
 
-## 🎯 Overview
+The Project Review System is a web-based platform developed to streamline and automate the academic project evaluation process in educational institutions. The system manages project teams, guide allocation, review panel formation, review scheduling, attendance tracking, and evaluation workflows through a centralized interface.
 
-This system provides a complete solution for managing:
-- Student project reviews and viva examinations
-- Panel assignments and scheduling
-- User management for students, supervisors, and examiners
-- Attendance tracking and evaluation
-
-## 🚀 Features
-
-### User Management
-- **Role-Based Access**: Students, supervisors, internal/external examiners, administrators
-- **Authentication**: Secure login with JWT tokens
-- **Authorization**: Role-based permissions and access control
-
-### Panel Management
-- **Assignment System**: Automatic and manual panel assignments
-- **Availability Tracking**: Examiner availability management
-- **Scheduling**: Viva date and time coordination
-
-### Administrative Features
-- **Dashboard**: Comprehensive overview of system status
-- **Reporting**: Various reports for academic administration
-- **Configuration**: Flexible system settings
-
-## 🛠️ Technology Stack
-
-### Frontend
-- **React.js**: Modern UI framework
-- **Tailwind CSS**: Utility-first styling
-- **React Router**: Client-side routing
-- **Axios**: HTTP client for API communication
-
-### Backend
-- **Node.js**: Runtime environment
-- **Express.js**: Web application framework
-- **MongoDB**: Database with Mongoose ODM
-- **JWT**: Authentication tokens
-- **Multer**: File upload handling
-- **PDF-lib**: PDF generation
-- **Docxtemplater**: DOCX template processing
-- **LibreOffice**: Document conversion
-
-## 📁 Project Structure
-
-```
-project-review-system/
-├── frontend/                 # React frontend application
-│   ├── src/
-│   │   ├── components/      # Reusable UI components
-│   │   ├── pages/           # Page components
-│   │   └── styles/          # CSS and styling
-│   ├── public/
-│   └── package.json
-├── backend/                  # Node.js backend application
-│   ├── controllers/         # Request handlers
-│   ├── models/             # Database models
-│   ├── routes/             # API routes
-│   ├── middleware/         # Authentication & authorization
-│   ├── utils/              # Utility functions
-│   ├── scripts/            # Database and maintenance scripts
-│   └── uploads/
-│       └── templates/      # Document templates (preserved)
-└── uploads/                 # Shared upload directory
-```
-
-## 🔧 Installation & Setup
-
-### Prerequisites
-- Node.js (v14 or higher)
-- MongoDB
-
-### Backend Setup
-```bash
-cd backend
-npm install
-npm start
-```
-
-### Frontend Setup
-```bash
-cd frontend
-npm install
-npm start
-```
-
-### Environment Variables
-Create `.env` files in both frontend and backend directories with appropriate configuration.
-
-## 📚 Documentation
-
-- **STATUS.md**: Current system status and verification results
-- **IMPROVEMENTS.md**: Recent improvements and technical implementations
-
-## 🧪 Testing
-
-The system includes comprehensive test suites:
-- Template generation tests
-- Document conversion tests
-- Data injection verification
-- End-to-end functionality tests
-
-Run tests with:
-```bash
-cd backend
-npm test
-```
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Run tests
-5. Submit a pull request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 📞 Support
-
-For technical issues or questions, please refer to the documentation or create an issue in the repository.
+This project was developed as part of an internship under the Department of Computer Science and Engineering (DCSE), College of Engineering Guindy (CEG), Anna University. The system is intended for institutional deployment to support project monitoring and evaluation activities at scale.
 
 ---
 
-*This project is designed to streamline academic review processes and improve efficiency in educational institutions.*
+## Objectives
+
+- Digitize the project review workflow.
+- Eliminate manual project allocation and evaluation processes.
+- Facilitate efficient guide and review panel management.
+- Automate review scheduling and attendance tracking.
+- Maintain centralized records of evaluations and marks.
+- Improve transparency and accessibility for students and faculty.
+
+---
+
+## Key Features
+
+### Authentication and Authorization
+
+- Secure user authentication.
+- JWT-based session management.
+- Role-Based Access Control (RBAC).
+- Protected routes and APIs.
+
+### User Roles
+
+The system supports multiple user roles:
+
+- Administrator
+- Student
+- Guide
+- Panel Member
+- Coordinator
+
+Each role has access only to the functionalities relevant to their responsibilities.
+
+---
+
+### Team Management
+
+- Team creation and management.
+- Team leader assignment.
+- Member addition and removal.
+- Team status tracking.
+
+---
+
+### Guide Selection and Allocation
+
+- Students can request preferred guides.
+- Guide request approval and rejection workflow.
+- Guide mapping window configurable by administrators.
+- Automated restriction of requests outside the configured time period.
+
+---
+
+### Review Panel Management
+
+- Creation of review panels.
+- Assignment of internal and external evaluators.
+- Panel coordinator management.
+- Panel member management.
+
+---
+
+### Team-to-Panel Mapping
+
+- Administrative assignment of teams to review panels.
+- Centralized management of review responsibilities.
+- Flexible panel allocation workflow.
+
+---
+
+### Review Scheduling
+
+- Review timetable creation.
+- Review slot management.
+- Multiple review phases support.
+- Review schedule tracking.
+
+Supported evaluation stages:
+
+- Review 1
+- Review 2
+- Review 3
+- Viva Voce
+
+---
+
+### Evaluation Management
+
+- Review mark entry.
+- Viva mark entry.
+- Faculty evaluation workflow.
+- Automatic score calculations.
+- Historical review record maintenance.
+
+---
+
+### Attendance Management
+
+- Student attendance tracking.
+- Review-wise attendance records.
+- Attendance approval workflow.
+- Review participation verification.
+
+---
+
+### Dashboard and Monitoring
+
+- Role-specific dashboards.
+- Project progress monitoring.
+- Evaluation tracking.
+- Review status visibility.
+
+---
+
+## System Workflow
+
+### Student Workflow
+
+1. Register/Login.
+2. Create project team.
+3. Add team members.
+4. Select preferred guide.
+5. Submit guide requests.
+6. View guide allocation status.
+7. Attend scheduled reviews.
+8. View marks and evaluation progress.
+
+---
+
+### Guide Workflow
+
+1. Login to the system.
+2. Review incoming guide requests.
+3. Accept or reject requests.
+4. Monitor assigned teams.
+5. Track student progress.
+
+---
+
+### Administrator Workflow
+
+1. Manage users and permissions.
+2. Configure guide allocation windows.
+3. Create review panels.
+4. Assign panel members.
+5. Map teams to panels.
+6. Schedule reviews.
+7. Monitor review activities.
+
+---
+
+### Panel Workflow
+
+1. Access assigned teams.
+2. Conduct evaluations.
+3. Record marks.
+4. Enter feedback.
+5. Verify attendance.
+6. Complete review assessments.
+
+---
+
+## Technology Stack
+
+### Backend
+
+- Java
+- Spring Boot
+- Spring Security
+- JWT Authentication
+- Maven
+
+### Database
+
+- MongoDB
+
+### Frontend
+
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+
+### Additional Tools
+
+- Git
+- GitHub
+- REST APIs
+
+---
+
+## Database Design
+
+The system is centered around the following major entities:
+
+- User
+- Team
+- Panel
+- Team Panel Assignment
+- Mark
+- Attendance
+- Timetable
+
+These entities collectively support authentication, team management, guide allocation, review scheduling, attendance tracking, and evaluation workflows.
+
+---
+
+## Security Features
+
+- JWT Authentication
+- Password Encryption
+- Protected APIs
+- Role-Based Authorization
+- Access Restriction Based on User Roles
+
+---
+
+## Future Enhancements
+
+- Automated email notifications.
+- Project proposal submission workflow.
+- Analytics dashboard for administrators.
+- Report generation and export.
+- Faculty workload analysis.
+- Cloud deployment and scaling.
+- Mobile-friendly interface improvements.
+
+---
+
+## Deployment Status
+
+The system is currently under active development and enhancement as part of the internship initiative.
+
+Institutional deployment is planned following completion of testing, validation, and review phases.
+
+---
+
+## Learning Outcomes
+
+This project provided hands-on experience with:
+
+- Full Stack Application Development
+- Spring Boot Development
+- REST API Design
+- MongoDB Database Design
+- Authentication and Authorization
+- Role-Based Access Control
+- Academic Workflow Automation
+- Software Architecture and Design
+- Team Collaboration and Version Control
+
+---
+
+## Acknowledgements
+
+This project was developed during an internship under the **Department of Computer Science and Engineering (DCSE), College of Engineering Guindy (CEG), Anna University**.
+
+The project aims to support and modernize academic project review processes through a scalable and maintainable software solution.
+
+---
